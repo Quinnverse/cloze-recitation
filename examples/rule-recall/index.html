@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>挖空背诵示例：做三道规则条文填空</title>
+<meta name="description" content="用一段自写规则试做三题，即时评分并对照原文。">
+<link rel="canonical" href="https://clozerecitation.quinnverse.tech/examples/rule-recall/">
+<meta property="og:title" content="挖空背诵示例：做三道规则条文填空">
+<meta property="og:description" content="用一段自写规则试做三题，即时评分并对照原文。">
+<meta property="og:url" content="https://clozerecitation.quinnverse.tech/examples/rule-recall/"><meta name="twitter:card" content="summary">
+<style>:root{--paper:#f4f2fa;--ink:#29223d;--brand:#5140a0;--line:#dcd4eb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}a{color:var(--brand)}header{border-bottom:1px solid var(--line)}nav,main,footer{width:min(100% - 40px,1030px);margin:auto}nav{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:66px}nav a{font-weight:700;text-decoration:none}.hero{padding:64px 0 36px}.eyebrow{color:var(--brand);font-weight:700}.lead{max-width:57ch;color:#4a544e;font-size:1.13rem}h1,h2,h3{line-height:1.15;letter-spacing:-.025em}h1{font-size:clamp(2.35rem,6vw,4.1rem);max-width:17ch;margin:.25em 0}h2{font-size:1.65rem;margin:0 0 .65em}h3{margin:.1em 0 .5em}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,36px);margin:0 0 20px}.split{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 0}.btn,button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:10px 16px;text-decoration:none;cursor:pointer}.ghost{background:#fff;color:var(--brand)}.muted{color:#4c574f}.tag{font-size:.88rem;color:var(--brand);font-weight:700}.sample{background:var(--paper);padding:16px;border-radius:12px}label{display:block;font-weight:650}input{display:block;width:100%;padding:10px;margin:5px 0 13px;border:1px solid #849187;border-radius:8px;font:inherit;background:white;color:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:3px}audio{width:100%}ol{padding-left:1.5em}footer{padding:22px 0 34px;color:#4a544e}[hidden]{display:none!important}@media(max-width:520px){.hero{padding-top:35px}nav,main,footer{width:calc(100% - 28px)}}</style>
+</head>
+<body>
+<header><nav aria-label="站点"><a href="/">挖空背诵</a></nav></header>
+<main>
+<section class="hero"><p class="eyebrow">可操作示例</p><h1>规则条文填空，试做三题</h1><p class="lead">用一段自写规则试做三题，即时评分并对照原文。</p></section>
+<section class="panel"><h2>做三道找出关键词的题</h2><p>材料是自写学习示例，模拟规则条文的结构。</p>
+<form id="cloze">
+<div class="split">
+<div><label for="q1">收到通知后，应在几个工作日内确认？<input id="q1" autocomplete="off"></label><p id="check1" class="muted"></p></div>
+<div><label for="q2">遇到特殊情况，应在期限届满前申请什么？<input id="q2" autocomplete="off"></label><p id="check2" class="muted"></p></div>
+<div><label for="q3">申请获准后，最迟可再增加几个工作日？<input id="q3" autocomplete="off"></label><p id="check3" class="muted"></p></div>
+</div><div class="actions"><button>检查答案</button><button class="ghost" type="reset">再练一次</button></div></form>
+<p id="cloze-result" role="status"></p>
+<details id="original"><summary>查看示例原文</summary><p>收到通知后，应在三个工作日内确认。遇到特殊情况，应在期限届满前申请延期。申请获准后，最迟可再增加两个工作日。</p></details></section>
+<section class="panel"><h2>用你的资料练一遍</h2><p>导入一小节，先挖日期、条件和例外。做完后对照原文，集中复习答错的部分。</p><a class="btn" href="/">打开挖空背诵</a></section>
+<script>
+const keys=[['三','3','三个'],['延期','申请延期'],['两','二','2','两个']];
+const form=document.querySelector('#cloze');
+const result=document.querySelector('#cloze-result');
+const checks=[1,2,3].map(i=>document.querySelector('#check'+i));
+form.onsubmit=event=>{
+  event.preventDefault();
+  const count=keys.reduce((sum,options,i)=>{
+    const value=document.querySelector('#q'+(i+1)).value.trim().normalize('NFKC');
+    const hit=options.includes(value);
+    checks[i].textContent=hit?'正确':value?'再想想，或对照原文。':'这一题还没作答。';
+    return sum+Number(hit);
+  },0);
+  result.textContent='答对 '+count+' / 3 题。';
+};
+form.onreset=()=>{checks.forEach(item=>{item.textContent='';});result.textContent='';document.querySelector('#original').open=false;};
+</script>
+</main>
+<footer><a href="https://quinnverse.tech/">Quinnverse</a></footer>
+</body>
+</html>
