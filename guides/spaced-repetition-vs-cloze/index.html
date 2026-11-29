@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>没有算法排程，挖空背诵怎么自己排复习</title>
+<meta name="description" content="挖空背诵不内置间隔重复，它用“错题强制重现、答对满 5 次解除”替代到期队列。这页给出一套 7 天排法表、密度分配和错题库用法，不用装任何排程工具也能排。">
+<link rel="canonical" href="https://clozerecitation.quinnverse.tech/guides/spaced-repetition-vs-cloze/">
+<meta property="og:title" content="没有算法排程，挖空背诵怎么自己排复习">
+<meta property="og:description" content="错题强制重现就是队列：黄底的空必须重练，答对满 5 次才解除。">
+<meta property="og:url" content="https://clozerecitation.quinnverse.tech/guides/spaced-repetition-vs-cloze/"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"没有算法排程，挖空背诵怎么自己排复习","description":"挖空背诵不内置间隔重复，它用错题强制重现替代到期队列。给出 7 天排法表、密度分配与错题库用法。","url":"https://clozerecitation.quinnverse.tech/guides/spaced-repetition-vs-cloze/","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Organization","name":"Quinnverse","url":"https://quinnverse.tech/"},"publisher":{"@type":"Organization","name":"Quinnverse","url":"https://quinnverse.tech/"},"mainEntityOfPage":"https://clozerecitation.quinnverse.tech/guides/spaced-repetition-vs-cloze/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"挖空背诵","item":"https://clozerecitation.quinnverse.tech/"},{"@type":"ListItem","position":2,"name":"使用指南","item":"https://clozerecitation.quinnverse.tech/guides/cloze-recitation/"},{"@type":"ListItem","position":3,"name":"没有算法排程怎么排复习","item":"https://clozerecitation.quinnverse.tech/guides/spaced-repetition-vs-cloze/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"挖空背诵会自动安排哪天复习吗？","acceptedAnswer":{"@type":"Answer","text":"不会。没有到期队列，也没有算法算下次时间。它只做两件事：批改后把错的空记进错题库，并在后续练习里强制重现（黄底高亮），答对累计满 5 次自动解除。什么时候再练一遍，是你自己决定的。"}},{"@type":"Question","name":"错题里的空能手动取消吗？","acceptedAnswer":{"@type":"Answer","text":"练习模式下黄底的强制重现空不能手动取消；练习中答对一次计 1 次进度，满 5 次自动解除。展示模式下直接看答案、不计数，浏览满 5 次同样会解除。也可以在错题库里删除某条错题记录，删除后不再强制重现。"}},{"@type":"Question","name":"错题库为什么按句子归并？","acceptedAnswer":{"@type":"Answer","text":"因为同一个空只在一个句子里有意义。按句归并、按错误次数排序，你看到的第一条就是最该回去读的那一句，而不是一堆孤立的词。"}},{"@type":"Question","name":"一天练几轮合适？","acceptedAnswer":{"@type":"Answer","text":"同一段材料一天两轮足够：一轮新做，一轮只做错。第二轮结束就别再翻同一段，隔一天再来，否则你测的是刚看完的短时记忆，不是记住。"}}]}</script>
+<style>:root{--paper:#f4f2fa;--ink:#29223d;--brand:#5140a0;--line:#dcd4eb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,-apple-system,sans-serif}a{color:var(--brand)}header{border-bottom:1px solid var(--line)}nav,main,footer{width:min(100% - 40px,1030px);margin:auto}nav{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:66px}nav a{font-weight:700;text-decoration:none}.hero{padding:56px 0 26px}.eyebrow{color:var(--brand);font-weight:700}.lead{max-width:60ch;color:#4a4458;font-size:1.1rem}h1,h2,h3{line-height:1.2;letter-spacing:-.025em}h1{font-size:clamp(2.1rem,5vw,3.4rem);max-width:20ch;margin:.3em 0}h2{font-size:1.45rem;margin:0 0 .6em}h3{margin:1.1em 0 .4em;font-size:1.02rem}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.5vw,30px);margin:0 0 18px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:10px 16px;text-decoration:none}.ghost{background:#fff;color:var(--brand)}.muted{color:#4c4657}.tag{font-size:.87rem;color:var(--brand);font-weight:700}table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:.94rem;background:#fff}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:#f7f4fc}caption{caption-side:bottom;font-size:.82rem;color:#5b5568;padding-top:8px;text-align:left}ol,ul{padding-left:1.4em}li{margin:.35em 0}.cf{margin:14px 0 0;font-size:.86rem;color:#5b5568}.meta{font-size:.88rem;color:#5b5568;margin:6px 0 0}footer{padding:22px 0 34px;color:#4a4458}footer a{margin-right:14px}@media(max-width:560px){table{display:block;overflow-x:auto;white-space:normal}.hero{padding-top:32px}nav,main,footer{width:calc(100% - 28px)}}</style>
+</head>
+<body>
+<header><nav aria-label="站点"><a href="/">挖空背诵</a><a href="/guides/cloze-recitation/">使用指南</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">复习节奏</p>
+<h1>没有算法排程，怎么自己排复习</h1>
+<p class="lead">挖空背诵不内置间隔重复，没有到期队列，也不会算你下次该哪天来。它把排程这件事换成了一条可执行的规则：做错的空必须重练。这页讲怎么用这条规则排出一周。</p>
+<p class="meta">最后更新：2026-11-29 · Quinnverse</p>
+</section>
+
+<section class="panel">
+<h2>先说清楚它到底帮你排了什么</h2>
+<p>它排的不是时间，是<b>顺序</b>。你打开同一段材料再练一次时，哪些空还会出现在你面前，不完全由你决定：</p>
+<ul>
+<li>做错的空会进入<b>错题库</b>，后续练习里<b>强制重现</b>，用黄底标出来。</li>
+<li>练习模式下这个黄底空<b>不能手动取消</b>；答对一次计 1 次进度，<b>满 5 次自动解除</b>。</li>
+<li>展示模式下每空直接显示答案、纯浏览不计数；浏览满 5 次同样会解除。</li>
+<li>错题库按<b>句子</b>归并、按<b>错误次数</b>排序，也可单条删除。</li>
+</ul>
+<p class="cf">这条规则的用处：你不必判断「我是不是记住了」，只要看黄底还剩几个。黄底清零，这一段就可以先放下。</p>
+</section>
+
+<section class="panel">
+<h2>三种复习机制，差在哪</h2>
+<table>
+<thead><tr><th>机制</th><th>谁决定下次什么时候练</th><th>依据</th><th>典型失效方式</th></tr></thead>
+<tbody>
+<tr><td>Anki 这类间隔重复</td><td>算法按你的自评推到期日</td><td>你点「记得 / 忘记」</td><td>自评撒谎，队列整体失真</td></tr>
+<tr><td>挖空背诵的错题强制重现</td><td>你决定什么时候回来，它决定回来时练什么</td><td>和原文逐字对照的批改结果</td><td>你不回来，错题就一直躺着</td></tr>
+<tr><td>自己按日历排</td><td>你，按天数</td><td>当天完成量</td><td>落后一天就整周崩</td></tr>
+</tbody>
+<caption>挖空这条不是「更弱的间隔重复」，它把「下次哪天」交回给你，把「下次练什么」收紧成错题。两者各管一半。</caption>
+</table>
+</section>
+
+<section class="panel">
+<h2>一套能照抄的 7 天排法</h2>
+<p>前提：一段材料先控制在 3 到 6 个空，密度先用默认的中档。下面是单段材料的七天节奏，多段材料按同样形状并行，不要一天堆五段新料。</p>
+<table>
+<thead><tr><th>天</th><th>做什么</th><th>时长参考</th><th>当天结束时的判断</th></tr></thead>
+<tbody>
+<tr><td>D1</td><td>导入原文，自动挖空，手工只留条件 / 期限 / 例外 / 动作这几类空；练习模式做一遍</td><td>20 分钟</td><td>错的位置已进错题库，黄底看得见</td></tr>
+<tr><td>D1 晚</td><td>只做黄底空，不合上原文</td><td>6 分钟</td><td>黄底里至少有一半进度 +1</td></tr>
+<tr><td>D2</td><td>合上原文，整段口述一遍，再回去做练习模式</td><td>10 分钟</td><td>能说出「这条什么时候不适用」</td></tr>
+<tr><td>D3</td><td>只做错题库里排在前面（错得最多）的两三句</td><td>5 分钟</td><td>黄底数量下降</td></tr>
+<tr><td>D5</td><td>重新按同一密度挖一组新空，做一遍</td><td>12 分钟</td><td>新的一组空里，旧错位置还错不错</td></tr>
+<tr><td>D7</td><td>展示模式通读一遍，把仍带黄底的句子抄成一张纸条</td><td>5 分钟</td><td>黄底清零的段落可以归档</td></tr>
+<tr><td>之后</td><td>每周一次，只碰还没清零的段落</td><td>10 分钟</td><td>——</td></tr>
+</tbody>
+<caption>这张表的重点不是时长，是「新做」和「只做错」必须分成两轮。混在一轮里，你会一直在做已经会的空。</caption>
+</table>
+</section>
+
+<section class="panel">
+<h2>密度怎么选，取决于你要的是速度还是准确</h2>
+<ul>
+<li><b>低密度</b>：只挖关键词。适合第一遍读通逻辑，或者材料很长（十几页）时先过一遍。</li>
+<li><b>中密度</b>：默认档，一段里 3 到 6 个空。适合大多数法条、条款、定义。</li>
+<li><b>高密度</b>：几乎每句都有空。只在你已经能整段复述、想让「逐字准确」再紧一档时用；一上来就用它，会把练习变成猜词。</li>
+</ul>
+<p>同一段材料可以「低 → 中 → 高」走三轮，但不要在同一天连跳三档，那是三份不同的题，不是复习。</p>
+</section>
+
+<section class="panel">
+<h2>错题库是这套排法的发动机</h2>
+<p>错题库不是成绩单，是待办列表。三个用法：</p>
+<ol>
+<li><b>按错误次数排序读第一屏</b>。排在最前面的句子，就是你这周最该回去读的；后面的先别看。</li>
+<li><b>按句归并意味着按段落复习</b>。同一句里错三个空，说明问题在这一句的逻辑，不是三个词各背一遍。</li>
+<li><b>删除记录要谨慎</b>。删掉就不再强制重现，等于告诉系统「这句我放弃了」。只在材料本身作废时才删。</li>
+</ol>
+<div class="actions"><a class="btn" href="/examples/rule-recall/">做 3 道示例</a><a class="btn ghost" href="/">打开工具</a></div>
+<p class="cf">示例用自写材料，不用登录；工具是纯前端，资料与错题库都存在你自己的浏览器里，换设备不会自动带过去。</p>
+</section>
+
+<section class="panel">
+<h2>常见问题</h2>
+<h3>会自动安排哪天复习吗？</h3>
+<p>不会。没有到期队列，也没有算法算下次时间。它做的是批改后把错的空记进错题库、在后续练习里强制重现（黄底），答对累计满 5 次自动解除。哪天再来练，由你决定。</p>
+<h3>黄底的空能手动取消吗？</h3>
+<p>练习模式下不能；答对一次计 1 次进度，满 5 次自动解除。展示模式下纯浏览不计数，浏览满 5 次也会解除。也可以在错题库里删除这条记录，删除后不再强制重现。</h3>
+<h3>错题库为什么按句子归并？</h3>
+<p>因为同一个空只在一个句子里有意义。按句归并、按错误次数排序，你看到的第一条就是最该回去读的那一句，而不是一堆孤立的词。</h3>
+<h3>一天练几轮合适？</h3>
+<p>同一段材料一天两轮足够：一轮新做，一轮只做错。第二轮之后别再翻同一段，隔一天再来；否则你测的是刚看完的短时记忆。</h3>
+</section>
+
+<section class="panel">
+<h2>接着看</h2>
+<ul>
+<li><a href="/guides/cloze-vs-anki/">挖空和 Anki 怎么选</a>：按材料类型判断该用哪一种。</li>
+<li><a href="/guides/cloze-recitation/">三步把长段原文改成填空题</a>：选段落、挖空、对照的具体做法。</li>
+<li><a href="/examples/rule-recall/">三道示例</a>：不用登录，做完立刻看批改。</li>
+</ul>
+</section>
+</main>
+<footer><a href="/">挖空背诵</a><a href="/guides/cloze-recitation/">使用指南</a><a href="/guides/cloze-vs-anki/">挖空 vs Anki</a><a href="https://quinnverse.tech/">Quinnverse</a></footer>
+  <script src="/js/qv-analytics.js" defer></script>
+</body>
+</html>

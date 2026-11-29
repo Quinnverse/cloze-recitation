@@ -49,7 +49,7 @@
       <p class="sub">核心知识点自动挖空，展示模式直接看答案；<b>错过的空强制重现</b>（黄底，浏览满 5 次解除），错题库按句归并、按错误次数排序，集中攻克。数据只存在你自己的浏览器里。</p>
       <div class="hero-act">
         <button class="btn btn-cta" data-go="new">开始新会话</button>
-        <button class="btn btn-ghost" id="btnDemo">载入示例文本</button>
+        <button class="btn btn-ghost" id="btnDemo" data-qv="demo_start" data-product="cloze">载入示例文本</button>
         <a class="btn btn-ghost" href="/examples/rule-recall/">试做三题</a>
         <a href="/guides/cloze-recitation/">背诵方法</a>
       </div>
@@ -93,7 +93,7 @@
         <span class="muted sm" id="charCount">0 字</span>
         <div class="btn-row">
           <button class="btn btn-ghost btn-sm" id="btnClearText">清空</button>
-          <button class="btn btn-cta" id="btnCreate">生成挖空并开始</button>
+          <button class="btn btn-cta" id="btnCreate" data-qv="first_import" data-product="cloze">生成挖空并开始</button>
         </div>
       </div>
     </div>
@@ -121,9 +121,9 @@
         <button class="btn btn-ghost btn-sm" id="btnClearBlank">清空所有空</button>
       </div>
       <div class="tb-grp">
-        <button class="btn btn-cta" id="btnPractice">练习填空</button>
-        <button class="btn btn-primary" id="btnStart">展示填空</button>
-        <button class="btn btn-cta" id="btnSubmit" hidden>提交批改</button>
+        <button class="btn btn-cta" id="btnPractice" data-qv="tool_open" data-product="cloze">练习填空</button>
+        <button class="btn btn-primary" id="btnStart" data-qv="demo_start" data-product="cloze">展示填空</button>
+        <button class="btn btn-cta" id="btnSubmit" data-qv="demo_complete" data-product="cloze" hidden>提交批改</button>
         <button class="btn btn-primary" id="btnRetry" hidden>返回编辑</button>
         <button class="btn btn-ghost btn-sm" id="btnTouchSel" hidden title="触屏划词：开启后长按文字即可拖动选择挖空范围">📱 划词模式</button>
       </div>
@@ -213,5 +213,6 @@
 <script src="js/importer.20260823d.js"></script>
 <script src="js/ui.20260823d.js"></script>
 <script src="js/main.20260823d.js"></script>
+  <script src="/js/qv-analytics.js" defer></script>
 </body>
 </html>
