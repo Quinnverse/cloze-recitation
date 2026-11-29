@@ -84,11 +84,13 @@ window.RT = window.RT || {};
       var _n = store.listSessions().length;
       var _sents = text.split(/[。！？!?\n]+/).filter(function (x) { return x.trim(); }).length;
       if (_n >= 3) {
+        if (window.qvTrack) qvTrack('quota_reached', { product: 'cloze', kind: 'sessions' });
         RT.util.toast('免费版最多 3 个会话');
         if (window.confirm('免费版最多保存 3 个会话。开通 Pro 扩容包（7 天 ¥5 起）可无限保存？')) location.href = '/pro/';
         return;
       }
       if (_sents > 300) {
+        if (window.qvTrack) qvTrack('quota_reached', { product: 'cloze', kind: 'sentences' });
         RT.util.toast('单会话超过 300 句，需要 Pro');
         if (window.confirm('免费版单个会话最多 300 句（这段约 ' + _sents + ' 句）。开通 Pro 扩容包解锁到 5000 句？')) location.href = '/pro/';
         return;
@@ -98,7 +100,9 @@ window.RT = window.RT || {};
       id: uid('s'), title: title, text: text, createdAt: Date.now(), updatedAt: Date.now(),
       blanks: [], wrong: {}, lastResult: null, reps: []
     };
+    var _isFirst = store.listSessions().length === 0;
     store.addSession(s);
+    if (_isFirst && window.qvTrack) qvTrack('first_task_completed', { product: 'cloze' });
     enterPractice(s);
   }
 

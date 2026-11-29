@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6366F1">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="0">
+<meta name="description" content="Cloze Recitation: import any text, blank it automatically, read answers in Review mode, and let missed blanks come back until they stick. Runs entirely in your browser.">
+<title>Cloze Recitation · import it, blank it, drill it</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>📖</text></svg>">
+<link rel="stylesheet" href="/css/app.20260823d.css">
+<link rel="canonical" href="https://clozerecitation.quinnverse.tech/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://clozerecitation.quinnverse.tech/">
+<link rel="alternate" hreflang="en" href="https://clozerecitation.quinnverse.tech/en/">
+<link rel="alternate" hreflang="x-default" href="https://clozerecitation.quinnverse.tech/">
+<link rel="alternate" hreflang="en" href="https://clozerecitation.quinnverse.tech/en/">
+<link rel="alternate" hreflang="x-default" href="https://clozerecitation.quinnverse.tech/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cloze Recitation", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en", "url": "https://clozerecitation.quinnverse.tech/en/", "description": "A browser tool that turns any text into fill-in-the-blank exercises: sentences are blanked automatically, answers are scored against the original, and blanks you miss come back until they stick.", "featureList": ["Automatic blanking on import", "Review mode with answers", "Missed blanks return until mastered", "Merged by sentence", "Runs fully client-side"], "offers": {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "isAccessibleForFree": true}</script>
+
+</head>
+<body data-qv-page="product_visit">
+
+<!-- ============ 顶部栏 ============ -->
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="brand" href="#" data-go="sessions">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5z"/>
+          <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5A1.5 1.5 0 0 0 20 15.5z"/>
+        </svg>
+      </span>
+      <span class="brand-txt">Cloze Recitation</span>
+    </a>
+
+    <nav class="nav" id="navTop" aria-label="Main navigation">
+      <button class="nav-i" data-go="sessions">My sessions</button>
+      <button class="nav-i" data-go="stats">Daily progress</button>
+      <button class="nav-i" data-go="wrong">Mistake bank</button>
+      <a class="nav-i" href="/en/#pricing" style="text-decoration:none">Pricing</a>
+      <a class="nav-i" href="/en/" hreflang="en" style="text-decoration:none">EN</a>
+    </nav>
+
+    <a class="btn btn-ghost btn-sm" href="/" hreflang="zh-CN" style="text-decoration:none;margin-right:8px">中文</a>
+    <button class="btn btn-cta btn-sm" data-go="new">+ New session</button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- ============ 视图：会话列表 ============ -->
+  <section class="view" id="v-sessions">
+    <div class="hero">
+      <h1 class="h1">Import text → auto-blank → fill in the blanks</h1>
+      <p class="sub">Key sentences get blanked automatically; in Review mode you just read the answers. <b>Blanks you missed come back</b> (amber) until you have reviewed that blank five times. The mistake bank merges by sentence and sorts by error count. Everything stays in your own browser.</p>
+      <div style="margin:16px 0 0;padding:12px 16px;background:#fff;border:1px solid #d9e3dd;border-left:3px solid #1f6b4f;border-radius:12px;font-size:.96rem;line-height:1.6"><b>In one line: </b>Paste text you already have; it is split by sentence and blanked automatically, and blanks you miss keep coming back until you have seen them five times. Fully offline — your data never leaves the browser.</div>
+      <div class="hero-act">
+        <button class="btn btn-cta" data-go="new">Start a session</button>
+        <button class="btn btn-ghost" id="btnDemo" data-qv="demo_start" data-product="cloze">Load a sample</button>
+        <button class="btn btn-ghost" id="btnDemo" data-qv="demo_start" data-product="cloze">Try the sample</button>
+        <a href="/en/">How it works</a>
+      </div>
+      <div class="kpis" id="heroKpis"></div>
+
+    <div class="card" id="pricing" style="margin-top:18px">
+      <div class="lb">Pricing</div>
+      <p class="sub" style="margin:8px 0 0">Free while in early access: unlimited sessions and blanks on this device. A paid plan (card payment) is in the works — card checkout is not live yet, so nothing is being sold here today.</p>
+      <p class="sub" style="margin:8px 0 0">No account, no upload: text you paste stays in this browser.</p>
+    </div>
+
+    </div>
+
+    <div class="sec-head">
+      <h2 class="h2">My sessions</h2>
+      <span class="muted sm" id="sessCount"></span>
+    </div>
+    <div id="sessList" class="grid"></div>
+  </section>
+
+  <!-- ============ 视图：New session ============ -->
+  <section class="view" id="v-new" hidden>
+    <div class="sec-head">
+      <h2 class="h2">New session</h2>
+      <button class="btn btn-ghost btn-sm" data-go="sessions">Back</button>
+    </div>
+
+    <div class="card">
+      <label class="lb" for="newTitle">Session name</label>
+      <input class="in" id="newTitle" placeholder="e.g. Chapter 3 — Cognitive Psychology">
+
+      <label class="lb" for="drop">Import a file (.docx / .pdf / .txt)</label>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Select or drop a file">
+        <div class="drop-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </div>
+        <div><b>Choose a file</b> or drop it here</div>
+        <div class="muted sm">Word (.docx), PDF (.pdf) and plain text (.txt). Parsing happens on this device; the file is never uploaded.</div>
+        <input type="file" id="file" accept=".docx,.pdf,.txt,text/plain" hidden>
+      </div>
+      <div id="parseTip" class="tip" hidden></div>
+
+      <label class="lb" for="newText">Or type / paste the text</label>
+      <textarea class="in ta" id="newText" rows="10" placeholder="Paste the text you want to memorise…"></textarea>
+      <div class="row-between">
+        <span class="muted sm" id="charCount">0 chars</span>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-sm" id="btnClearText">Clear</button>
+          <button class="btn btn-cta" id="btnCreate" data-qv="first_import" data-product="cloze">Generate blanks and start</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 视图：练习 ============ -->
+  <section class="view" id="v-practice" hidden>
+    <div class="sec-head">
+      <div class="ttl-wrap">
+        <button class="btn btn-ghost btn-sm" data-go="sessions">← Sessions</button>
+        <h2 class="h2" id="pTitle">—</h2>
+      </div>
+      <span class="muted sm" id="pMeta"></span>
+    </div>
+
+    <div class="card toolbar">
+      <div class="tb-grp">
+        <span class="lb-inline">Blank density</span>
+        <div class="seg" id="densitySeg" role="group" aria-label="Number of blanks">
+          <button data-d="low">Few</button><button data-d="mid" class="on">Medium</button><button data-d="high">Many</button>
+        </div>
+      </div>
+      <div class="tb-grp grow">
+        <button class="btn btn-ghost btn-sm" id="btnRecloze" title="Re-blank at the current density; past mistakes are always kept">Re-blank at this density (mistakes kept)</button>
+        <button class="btn btn-ghost btn-sm" id="btnClearBlank">Clear all blanks</button>
+      </div>
+      <div class="tb-grp">
+        <button class="btn btn-cta" id="btnPractice" data-qv="tool_open" data-product="cloze">Practice</button>
+        <button class="btn btn-primary" id="btnStart" data-qv="demo_start" data-product="cloze">Review</button>
+        <button class="btn btn-cta" id="btnSubmit" data-qv="demo_complete" data-product="cloze" hidden>Submit</button>
+        <button class="btn btn-primary" id="btnRetry" hidden>Back to edit</button>
+        <button class="btn btn-ghost btn-sm" id="btnTouchSel" hidden title="On touch: hold and drag to select the text you want to blank">📱 Select mode</button>
+      </div>
+    </div>
+
+    <div class="hint" id="pHint">
+      <b>Three ways to make blanks (pick any):</b>① Use Few / Medium / Many above to blank key words in one tap; ② <span style="background:#DBEAFE;color:#1D4ED8;padding:0 4px;border-radius:5px">blue</span> marks an existing blank — tap it to undo; <span style="background:#FEF3C7;color:#B45309;padding:0 4px;border-radius:5px">amber</span> marks a blank you missed and must see again (cleared after five correct answers in Practice); <b>five correct answers in Practice</b>); ③ <span class="suggest-tip">dotted underline</span> marks a suggested noun / verb / term — tap to blank it; you can also <b>drag-select</b>any text, then press + Blank. When you are happy with the blanks, choose: <b>Practice</b> (answer and get graded; misses go to the mistake bank) or <b>Review</b> (just read the answers).
+    </div>
+
+    <div class="card paper">
+      <div id="paper" class="txt"></div>
+    </div>
+
+    <!-- 拖选挖空浮层 -->
+    <div id="selPop" class="sel-pop" hidden>
+      <button class="sel-add" id="selAdd">+ Blank</button>
+      <button class="sel-remove" id="selRemove" hidden>− Unblank</button>
+    </div>
+
+    <!-- 批改结果面板（练习模式提交后） -->
+    <div id="resultBox" hidden></div>
+  </section>
+
+  <!-- ============ 视图：Daily progress ============ -->
+  <section class="view" id="v-stats" hidden>
+    <div class="sec-head">
+      <h2 class="h2">Daily progress</h2>
+      <span class="muted sm" id="sMeta"></span>
+    </div>
+    <div id="statsBox"></div>
+  </section>
+
+  <!-- ============ 视图：Mistake bank ============ -->
+  <section class="view" id="v-wrong" hidden>
+    <div class="sec-head">
+      <h2 class="h2">Mistake bank</h2>
+      <span class="muted sm" id="wMeta"></span>
+    </div>
+    <div id="wrongBox"></div>
+  </section>
+
+  <footer class="foot">
+    <span>Cloze Recitation — a client-side tool. Data lives in your browser (IndexedDB); nothing is uploaded.</span>
+    <div class="foot-act">
+      <button class="btn btn-ghost btn-sm" id="btnExport">Export backup</button>
+      <button class="btn btn-ghost btn-sm" id="btnImport">Import backup</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </footer>
+</main>
+
+<!-- ============ 移动端Bottom navigation ============ -->
+<nav class="tabbar" id="navBottom" aria-label="Bottom navigation">
+  <button class="tab" data-go="sessions">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    <span>Sessions</span>
+  </button>
+  <button class="tab" data-go="stats">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <span>Progress</span>
+  </button>
+  <button class="tab" data-go="wrong">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+    <span>Mistakes</span>
+  </button>
+</nav>
+
+<div id="toast" class="toast" hidden></div>
+
+<!-- 确认弹窗 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <h3 id="mkTitle">Confirm</h3>
+    <p id="mkBody" class="muted"></p>
+    <div class="btn-row end">
+      <button class="btn btn-ghost btn-sm" id="mkNo">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="mkYes">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- 版本号 cache-buster：bump v= on every release，强制浏览器放弃旧缓存的 JS/CSS，
+     避免"刷新还是点不动"= 一直加载被缓存的旧版脚本。 -->
+<script src="/js/en/util.en.js"></script>
+<script src="/js/en/store.en.js"></script>
+<script src="/js/cloze.20260823d.js"></script>
+<script src="/js/en/importer.en.js"></script>
+<script src="/js/en/ui.en.js"></script>
+<script src="/js/license.js"></script>
+<script src="/js/en/main.en.js"></script>
+  <script src="/js/qv-analytics.js" defer></script>
+</body>
+</html>
