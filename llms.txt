@@ -22,6 +22,18 @@
 - 反馈以原文为准，逐字与近义写法需要你自己对照区分。
 - 纯浏览器工具，没有账号体系；换设备或清空浏览器数据后，本地资料不会自动带过去。
 
+## 定价（一次性，不自动续费）
+
+- 免费版：有会话/字数上限，功能可用。
+- Pro：7 天 ¥2.9 / 30 天 ¥6.9 / 1 年 ¥29.9（人民币，支付宝）；英文站同档位 .9 / .9 / 9.9（美元，信用卡，由 Creem 处理支付）。
+- 激活码在浏览器内离线生效，不建账号；一张码不限设备数，但每台设备从激活时刻各自计时。到期回到免费额度，已有内容不会消失。
+- 72 小时内且未激活可全额退；已激活按未使用天数折算。
+
+## Pricing (one-time, no auto-renewal)
+
+- Free plan has session/length caps. Pro: 7 days .9 / 30 days .9 / 365 days 9.9 (USD, card via Creem). CNY pricing on the Chinese site: ¥2.9 / ¥6.9 / ¥29.9.
+- Activation code works offline in the browser; no account. One code covers unlimited devices you own, each counting from its own activation.
+
 ## 工作室
 
 - [Quinnverse](https://quinnverse.tech/)：产品与方法记录
