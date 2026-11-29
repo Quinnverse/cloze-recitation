@@ -1,0 +1,27 @@
+# 挖空背诵 · Cloze Recitation
+
+> 把长段原文变成填空题的在线练习工具。粘贴自己的资料，遮住关键信息，作答后对照原文，错题可以重练。资料保存在浏览器本地，不上传服务器。
+
+站点：https://clozerecitation.quinnverse.tech/
+
+## 关键页面
+
+- [首页](https://clozerecitation.quinnverse.tech/)：粘贴资料，开始挖空
+- [使用指南](https://clozerecitation.quinnverse.tech/guides/cloze-recitation/)：三步法，先挖条件、期限和例外
+- [三道示例](https://clozerecitation.quinnverse.tech/examples/rule-recall/)：不用登录，做完立刻看反馈，可重置重练
+
+- [挖空背诵和 Anki 怎么选](https://clozerecitation.quinnverse.tech/guides/cloze-vs-anki/)：按材料类型判断该做填空还是卡片
+
+## 适用
+
+- 需要逐字精确回忆的材料：法条、名词解释、定义、期限和例外条款。
+- 复习时想知道「哪一句卡住」的场景。
+
+## 边界
+
+- 反馈以原文为准，逐字与近义写法需要你自己对照区分。
+- 纯浏览器工具，没有账号体系；换设备或清空浏览器数据后，本地资料不会自动带过去。
+
+## 工作室
+
+- [Quinnverse](https://quinnverse.tech/)：产品与方法记录
